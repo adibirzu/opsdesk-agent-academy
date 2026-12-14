@@ -31,10 +31,13 @@ git clone https://github.com/adibirzu/opsdesk-agent-academy.git && cd opsdesk-ag
 npm install
 npm run lint
 npm run build
-# Python tests: install the package first (the tests import `agent_workshop` from src/ and the optional `oci` dependency)
-python3 -m pip install -e ".[live]" pytest
-python3 -m pytest
+# Python tests: the package needs Python 3.12 or newer (pyproject.toml); use a virtual environment
+python3.12 -m venv .venv && . .venv/bin/activate
+# the tests import `agent_workshop` from src/ and the optional `oci` dependency
+python -m pip install -e ".[live]" pytest
+python -m pytest tests
 ```
+- Run pytest on `tests` only: a root-level run also collects `workshops/local-ai-studio/harness/contracts/test_agent.py`, which does `import agent` at import time and can stop the whole run with a collection error.
 - Run the app with `npm run dev` or `npm run start`; both start the same server in the foreground (`python3 -B app.py`) and run until interrupted, so use them as alternatives, in a separate terminal from the tests.
 - CI workflows: pages.yml.
 
