@@ -31,10 +31,11 @@ git clone https://github.com/adibirzu/opsdesk-agent-academy.git && cd opsdesk-ag
 npm install
 npm run lint
 npm run build
-npm run dev
-npm run start
+# Python tests: install the package first (the tests import `agent_workshop` from src/ and the optional `oci` dependency)
+python3 -m pip install -e ".[live]" pytest
 python3 -m pytest
 ```
+- Run the app with `npm run dev` or `npm run start`; both start the same server in the foreground (`python3 -B app.py`) and run until interrupted, so use them as alternatives, in a separate terminal from the tests.
 - CI workflows: pages.yml.
 
 ## Do not repeat
@@ -47,4 +48,4 @@ python3 -m pytest
 ## Pointers
 - Status owner: unknown.
 - Other state files present: `AGENTS.md`.
-- Re-check with `python3 -I tools/hl-handoff-audit.py --check --repo .` from harness-library.
+- Re-check with `python3 -I <path to harness-library>/tools/hl-handoff-audit.py --check --repo <path to this checkout>`.
